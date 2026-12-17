@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кто ты в общении? — интерактивный тест</title>
+<style>
+:root{--navy:#243653;--blue:#5876a5;--pale:#eef3fa;--ink:#243047;--muted:#667085;--line:#e4e9f1;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(145deg,#eef3fa,#f8f9fc 55%,#e9eff8);font-family:Inter,Arial,sans-serif;color:var(--ink);min-height:100vh}
+.wrap{max-width:780px;margin:0 auto;padding:28px 16px 48px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 40px rgba(36,54,83,.09);overflow:hidden}
+.hero{background:var(--navy);color:white;padding:34px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c5d3e8;font-weight:700}
+h1{font-size:clamp(28px,5vw,42px);line-height:1.08;margin:13px 0}
+.hero p{color:#dce5f2;line-height:1.6;margin:0;max-width:580px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.pill{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);padding:7px 11px;border-radius:99px;font-size:13px}
+.content{padding:30px 34px}
+h2{font-size:23px;margin:0 0 12px}
+p{line-height:1.65}
+.muted{color:var(--muted);font-size:14px}
+.btn{border:0;border-radius:12px;padding:13px 19px;font-size:15px;font-weight:700;cursor:pointer;background:var(--navy);color:white;transition:.15s}
+.btn:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.btn.secondary{background:var(--pale);color:var(--navy)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:24px;flex-wrap:wrap}
+.progressline{height:8px;background:#edf0f5;border-radius:99px;overflow:hidden;margin:12px 0 24px}
+.progressfill{height:100%;width:0;background:#6c8bb8;transition:width .25s}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:13px}
+.question{font-size:21px;line-height:1.4;font-weight:700;margin:14px 0 20px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid var(--line);border-radius:14px;padding:15px;cursor:pointer;line-height:1.45;transition:.15s}
+.option:hover{border-color:#9eb1ce;background:#f8faff}
+.option.selected{border-color:#5876a5;background:#eef3fa;box-shadow:0 0 0 2px rgba(88,118,165,.12)}
+.option input{accent-color:#344f78;margin-top:3px}
+.sectiontag{display:inline-block;background:var(--pale);color:var(--navy);padding:7px 11px;border-radius:99px;font-size:12px;font-weight:700}
+.resultbox{background:#f5f8fc;border:1px solid var(--line);border-radius:16px;padding:19px;margin:16px 0}
+.score{font-size:34px;font-weight:800;color:var(--navy);margin:4px 0}
+.typegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.typeitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.typeitem strong{display:block;margin-bottom:5px}
+.notice{font-size:13px;color:var(--muted);background:#fafbfc;border-left:3px solid #9aacc5;padding:12px 14px;margin-top:18px}
+.hidden{display:none!important}
+footer{text-align:center;color:#7a8495;font-size:12px;margin-top:18px}
+@media(max-width:560px){.hero{padding:26px 22px}.content{padding:24px 20px}.typegrid{grid-template-columns:1fr}.question{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card">
+<header class="hero">
+<div class="eyebrow">Интерактивный учебный тест</div>
+<h1>Кто ты в общении?</h1>
+<p>Узнай, какой коммуникативный стиль тебе ближе, и оцени, насколько часто ты замечаешь и учитываешь чувства других людей.</p>
+<div class="pills"><span class="pill">18 вопросов</span><span class="pill">2 раздела</span><span class="pill">Без регистрации</span></div>
+</header>
+<main class="content">
+<section id="intro">
+<h2>Перед началом</h2>
+<p>Отвечай так, как ты обычно поступаешь в реальной жизни, а не так, как «правильно». Здесь нет хороших или плохих типов личности.</p>
+<p>Сначала будут вопросы о стиле общения, затем — об эмпатии. В конце ты увидишь оба результата и краткую характеристику.</p>
+<div class="notice">Тест создан для учебной саморефлексии. Он не является клинической или стандартизированной психологической диагностикой. Ответы обрабатываются прямо в браузере и никуда не отправляются.</div>
+<div class="actions"><span class="muted">Примерное время: 4–6 минут</span><button class="btn" id="start">Начать тест →</button></div>
+</section>
+<section id="quiz" class="hidden">
+<div class="topline"><span id="part">Часть 1 · Коммуникативный стиль</span><span id="counter">1 из 18</span></div>
+<div class="progressline"><div class="progressfill" id="fill"></div></div>
+<div class="sectiontag" id="tag">Определение типа общения</div>
+<div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div class="actions"><button class="btn secondary" id="back">← Назад</button><button class="btn" id="next" disabled>Далее →</button></div>
+</section>
+<section id="results" class="hidden">
+<div class="sectiontag">Твой результат</div>
+<h2 style="margin-top:14px">Твой профиль общения</h2>
+<div class="resultbox">
+<div class="muted">Преобладающий коммуникативный тип</div>
+<div class="score" id="typeName"></div>
+<p id="typeDesc"></p>
+<div class="typegrid" id="typeScores"></div>
+</div>
+<div class="resultbox">
+<div class="muted">Результат по шкале эмпатии</div>
+<div class="score" id="empathyScore"></div>
+<strong id="empathyLevel"></strong>
+<p id="empathyDesc"></p>
+</div>
+<div class="notice">Результаты отражают только твои ответы в этом опроснике. Они не определяют личность целиком и не заменяют профессиональную психологическую оценку.</div>
+<div class="actions"><button class="btn secondary" id="restart">Пройти ещё раз</button><button class="btn" id="print">Сохранить результат / печать</button></div>
+</section>
+</main>
+</div>
+<footer>Учебный материал · «Вербальная и невербальная коммуникация»</footer>
+</div>
+<script>
+const typeQuestions = [
+["Как ты обычно ведёшь себя в новой компании?",[
+["Легко начинаю разговор и знакомлюсь с людьми.","communicator"],
+["Сначала присматриваюсь и наблюдаю за окружающими.","analyst"],
+["Ищу общие интересы и стараюсь расположить людей к себе.","diplomat"],
+["Быстро включаюсь в обсуждение и предлагаю идеи.","organizer"]]],
+["Как ты предпочитаешь решать конфликт?",[
+["Обсуждаю проблему открыто и сразу.","communicator"],
+["Анализирую ситуацию и ищу рациональное решение.","analyst"],
+["Стараюсь понять обе стороны и найти компромисс.","diplomat"],
+["Предлагаю конкретный план действий.","organizer"]]],
+["Что для тебя важнее всего в общении?",[
+["Открытость и эмоциональность.","communicator"],
+["Обмен информацией и знаниями.","analyst"],
+["Взаимопонимание и доверие.","diplomat"],
+["Конкретика и результативность.","organizer"]]],
+["Как ты ведёшь себя во время групповой работы?",[
+["Активно общаюсь и поддерживаю обсуждение.","communicator"],
+["Изучаю информацию и предлагаю аргументы.","analyst"],
+["Помогаю участникам договориться.","diplomat"],
+["Распределяю задачи и слежу за процессом.","organizer"]]],
+["Как ты обычно реагируешь на критику?",[
+["Открыто обсуждаю замечания.","communicator"],
+["Проверяю, насколько критика обоснована.","analyst"],
+["Стараюсь спокойно принять точку зрения другого.","diplomat"],
+["Использую замечания, чтобы улучшить результат.","organizer"]]],
+["Какой формат общения тебе ближе?",[
+["Живое общение и обсуждения в компании.","communicator"],
+["Спокойная беседа на интересующие темы.","analyst"],
+["Доверительное общение один на один.","diplomat"],
+["Деловые встречи и обсуждение задач.","organizer"]]],
+["Что ты делаешь, если в группе возникло недопонимание?",[
+["Предлагаю всем открыто высказаться.","communicator"],
+["Выясняю причины разногласий.","analyst"],
+["Помогаю участникам услышать друг друга.","diplomat"],
+["Предлагаю решение и дальнейший план.","organizer"]]],
+["Какое качество лучше всего тебя характеризует?",[
+["Общительность.","communicator"],
+["Аналитичность.","analyst"],
+["Чуткость.","diplomat"],
+["Организованность.","organizer"]]]
+];
+const empathyQuestions = [
+"Я замечаю, когда собеседник расстроен, даже если он старается это скрыть.",
+"Я стараюсь поставить себя на место другого человека, прежде чем оценивать его поступки.",
+"Мне важно понять причину плохого настроения близкого человека.",
+"Я внимательно слушаю человека, когда он рассказывает о своих проблемах.",
+"Я могу понять чувства человека, даже если не согласен(на) с его мнением.",
+"Я замечаю изменения в настроении окружающих по интонации и мимике.",
+"Я стараюсь подбирать слова, чтобы не задеть чувства другого человека.",
+"Мне удаётся представить, что может чувствовать человек в незнакомой мне ситуации.",
+"Мне обычно хочется поддержать человека, который столкнулся с трудностями.",
+"Я учитываю эмоциональное состояние собеседника при общении и принятии решений."
+];
+const scale = [["Почти никогда",0],["Иногда",1],["Часто",2],["Почти всегда",3]];
+const names={communicator:"Коммуникатор",analyst:"Аналитик",diplomat:"Дипломат",organizer:"Организатор"};
+const desc={
+communicator:"Тебе близко активное, открытое взаимодействие. Ты охотно вступаешь в диалог, делишься идеями и поддерживаешь общение. Полезно также оставлять собеседникам пространство для спокойного высказывания.",
+analyst:"Тебе свойственны наблюдательность и стремление сначала разобраться в ситуации. Ты ценишь аргументы и содержательный разговор. Иногда полезно чаще проговаривать свои мысли и эмоциональные реакции.",
+diplomat:"Для тебя важны взаимопонимание, доверие и комфорт участников общения. Ты стараешься учитывать разные точки зрения. Важно при этом не забывать о собственных границах и потребностях.",
+organizer:"Тебе близки структурированность, инициативность и ориентация на результат. Ты умеешь помогать группе двигаться к цели. Полезно сочетать планирование с вниманием к чувствам и темпу других участников."
+};
+let answers=Array(18).fill(null), current=0;
+const $=id=>document.getElementById(id);
+function render(){
+ const isType=current<8;
+ $("part").textContent=isType?"Часть 1 · Коммуникативный стиль":"Часть 2 · Эмпатия";
+ $("tag").textContent=isType?"Определение типа общения":"Оценка эмпатии";
+ $("counter").textContent=`${current+1} из 18`;
+ $("fill").style.width=((current+1)/18*100)+"%";
+ $("question").textContent=isType?typeQuestions[current][0]:empathyQuestions[current-8];
+ const opts=$("options");opts.innerHTML="";
+ const choices=isType?typeQuestions[current][1].map(x=>x[0]):scale.map(x=>x[0]);
+ choices.forEach((label,i)=>{
+  const row=document.createElement("label");row.className="option"+(answers[current]===i?" selected":"");
+  const radio=document.createElement("input");radio.type="radio";radio.name="answer";radio.checked=answers[current]===i;
+  const span=document.createElement("span");span.textContent=label;
+  row.append(radio,span);row.addEventListener("click",()=>{answers[current]=i;render();});opts.append(row);
+ });
+ $("back").disabled=current===0;$("next").textContent=current===17?"Узнать результат":"Далее →";$("next").disabled=answers[current]===null;
+}
+$("start").onclick=()=>{$("intro").classList.add("hidden");$("quiz").classList.remove("hidden");render();};
+$("back").onclick=()=>{if(current>0){current--;render();}};
+$("next").onclick=()=>{if(answers[current]===null)return;if(current<17){current++;render();}else showResults();};
+function showResults(){
+ const counts={communicator:0,analyst:0,diplomat:0,organizer:0};
+ for(let i=0;i<8;i++){const key=typeQuestions[i][1][answers[i]][1];counts[key]++;}
+ const max=Math.max(...Object.values(counts));const winners=Object.keys(counts).filter(k=>counts[k]===max);
+ $("typeName").textContent=winners.length===1?names[winners[0]]:"Смешанный тип";
+ $("typeDesc").textContent=winners.length===1?desc[winners[0]]:"У тебя несколько одинаково выраженных коммуникативных предпочтений: "+winners.map(k=>names[k]).join(" и ")+". Это может означать, что твой стиль общения меняется в зависимости от ситуации.";
+ $("typeScores").innerHTML="";
+ Object.keys(counts).forEach(k=>{const d=document.createElement("div");d.className="typeitem";d.innerHTML=`<strong>${names[k]}</strong><span>${counts[k]} из 8 ответов</span>`;$("typeScores").append(d);});
+ const total=answers.slice(8).reduce((s,a)=>s+scale[a][1],0);
+ $("empathyScore").textContent=total+" / 30 баллов";
+ let level,description;
+ if(total>=21){level="Высокий показатель в этом опроснике";description="По твоим ответам, ты часто замечаешь эмоциональные сигналы других людей, стараешься понять их точку зрения и учитываешь чувства собеседников.";}
+ else if(total>=11){level="Средний показатель в этом опроснике";description="По твоим ответам, ты в определённой степени учитываешь переживания других людей. Проявление эмпатии может зависеть от ситуации, отношений и обстоятельств.";}
+ else{level="Невысокий показатель в этом опроснике";description="По твоим ответам, ты не всегда ориентируешься на эмоциональные сигналы окружающих. Можно попробовать чаще задавать уточняющие вопросы и проверять, правильно ли ты понял(а) чувства собеседника.";}
+ $("empathyLevel").textContent=level;$("empathyDesc").textContent=description;
+ $("quiz").classList.add("hidden");$("results").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("restart").onclick=()=>{answers=Array(18).fill(null);current=0;$("results").classList.add("hidden");$("intro").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});};
+$("print").onclick=()=>window.print();
+</script>
+</body>
+</html>
